@@ -1,0 +1,13 @@
+# Estado local de los hooks (no versionar)
+.claude/.state/
+.claude/settings.local.json
+
+# Secretos
+.env
+.env.*
+!.env.example
+
+node_modules/
+coverage/
+dist/
+docs/GUIA-PASO-A-PASO.md

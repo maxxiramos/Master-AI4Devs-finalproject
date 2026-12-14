@@ -1,3 +1,35 @@
+# Registro de uso de IA — Proyecto Final AI4Devs
+
+> Log completo y automático de prompts: [`docs/ai-log/prompts-log.md`](docs/ai-log/prompts-log.md).
+> Este archivo recoge solo los prompts y workflows clave (máx. 3 por sección), curados con `/registrar-prompt`.
+
+## Herramientas
+
+| Herramienta | Fases en que se usó | Para qué |
+|---|---|---|
+| Claude Code | | |
+
+## Modelos
+
+| Modelo | Fase | Motivo de la elección |
+|---|---|---|
+| | | |
+
+## Contexto avanzado
+
+- `CLAUDE.md`: reglas del proyecto (stack, flujo SDD, calidad, seguridad, registro de IA).
+- Hooks (`.claude/settings.json` + `.claude/hooks/harness.mjs`): registro automático de prompts (`UserPromptSubmit`), modelo de la sesión (`SessionStart`) y guardarraíl que bloquea el acceso a `.env` (`PreToolUse`).
+- Comandos: `/registrar-prompt`, `/checklist-entrega`, `/documentar-pr`.
+- OpenSpec (`/opsx:*`): _pendiente_.
+
+## Criterio humano
+
+> Resumen de las correcciones y decisiones propias más relevantes sobre el output de la IA (alucinaciones, recortes de alcance, cambios de arquitectura…).
+
+-
+
+---
+
 > Detalla en esta sección los prompts principales utilizados durante la creación del proyecto, que justifiquen el uso de asistentes de código en todas las fases del ciclo de vida del desarrollo. Esperamos un máximo de 3 por sección, principalmente los de creación inicial o  los de corrección o adición de funcionalidades que consideres más relevantes.
 Puedes añadir adicionalmente la conversación completa como link o archivo adjunto si así lo consideras
 
