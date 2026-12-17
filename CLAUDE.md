@@ -34,12 +34,15 @@ No introduzcas librerías, frameworks ni patrones fuera de esta lista sin pregun
    Para cambios acotados o bug fixes obvios: delegación directa. En `openspec/changes/*`, solo `tasks.md` es editable durante la implementación.
 4. **Si te desvías de una spec, para y pregunta.** No improvises requisitos.
 5. Nunca crees ramas, commits, PRs ni hagas push sin que te lo pida explícitamente.
+6. Premisas del curso (detalle en `docs/PREMISAS-DEL-CURSO.md`): lo acordado se guarda en archivo antes del siguiente paso y el siguiente paso lee el archivo, no el chat; los nombres de archivo e IDs que fijo en un prompt se respetan literalmente; el PRD y las historias se quedan a nivel de producto (sin tablas, endpoints ni status codes); lo que sea supuesto se marca `[SUPUESTO]`; no inventes cifras.
+7. Implementación: tests de contrato primero (uno por Scenario, sin leer la implementación), verlos en rojo, congelarlos y después implementar sin tocarlos. Si un test parece incorrecto, para y avísame.
+8. Base de datos: valores permitidos con CHECK en BD, toda FK con su ON DELETE justificado, toda migración con `down` probado. Datos de seed siempre ficticios (dominios example.com), nunca de empresas reales.
 
 ## 4. Fuentes de verdad de la documentación
 
 | Documento | Contenido | Secciones del `README.md` |
 |---|---|---|
-| `docs/producto/PRD.md` | Problema, usuarios, funcionalidades MoSCoW, fuera de alcance | 0, 1 |
+| `docs/prd/` (alcance-mvp.md, eam-lite-mvp.md) | Problema, usuarios, funcionalidades MoSCoW, fuera de alcance | 0, 1 |
 | `docs/arquitectura/` | Diagramas (mermaid/C4), ADRs, infraestructura, seguridad | 2 |
 | `docs/datos/modelo-datos.md` | ER en mermaid con PK/FK, tipos y restricciones | 3 |
 | `docs/api/openapi.yaml` | Endpoints principales (máx. 3 en el readme) | 4 |
