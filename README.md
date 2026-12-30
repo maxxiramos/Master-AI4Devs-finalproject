@@ -20,39 +20,101 @@ Repositorio del Proyecto Final del programa "Master AI4Devs" de la academia LIDR
 
 ### **0.1. Tu nombre completo:**
 
+Carlos Maximo Ramos
+
 ### **0.2. Nombre del proyecto:**
+
+EAM Lite
 
 ### **0.3. Descripción breve del proyecto:**
 
+Herramienta EAM (Enterprise Architecture Management) ligera para equipos de Arquitectura Empresarial sin presupuesto para herramientas comerciales. 
+Sustituye los Excel con los que se mantienen los catálogos de dominios, capacidades de negocio, aplicaciones y tecnologías por una única fuente de verdad, siempre actualizada. En ella, el equipo de AE mantiene los vínculos *Dominio – Capacidad – Aplicación*, y el resto de stakeholders los consulta por su cuenta.
+
 ### **0.4. URL del proyecto:**
 
-> Puede ser pública o privada, en cuyo caso deberás compartir los accesos de manera segura. Puedes enviarlos a [alvaro@lidr.co](mailto:alvaro@lidr.co) usando algún servicio como [onetimesecret](https://onetimesecret.com/).
+Pendiente.
 
 ### 0.5. URL o archivo comprimido del repositorio
 
-> Puedes tenerlo alojado en público o en privado, en cuyo caso deberás compartir los accesos de manera segura. Puedes enviarlos a [alvaro@lidr.co](mailto:alvaro@lidr.co) usando algún servicio como [onetimesecret](https://onetimesecret.com/). También puedes compartir por correo un archivo zip con el contenido
+`https://github.com/maxxiramos/Master-AI4Devs-finalproject`
 
 
 ---
 
 ## 1. Descripción general del producto
 
-> Describe en detalle los siguientes aspectos del producto:
+> Fuente: [`docs/prd/eam-lite-mvp.md`](docs/prd/eam-lite-mvp.md) (PRD) y [`docs/prd/alcance-mvp.md`](docs/prd/alcance-mvp.md) (alcance del MVP).
 
 ### **1.1. Objetivo:**
 
-> Propósito del producto. Qué valor aporta, qué soluciona, y para quién.
+**Propósito.** EAM Lite es la única fuente de verdad, siempre actualizada, de los catálogos de arquitectura de una organización. Sustituye a los Excel con los que hoy se mantienen.
+
+**Qué soluciona.** Los equipos de Arquitectura Empresarial (AE) sin presupuesto para LeanIX, Bizzdesign/MEGA o el soporte de Essential llevan sus catálogos en varios Excel. Eso provoca cuatro problemas:
+- el mismo dato se copia a mano en varios archivos, con un mantenimiento pesado y repetitivo;
+- las versiones divergen y no hay fuente de verdad;
+- las copias que circulan caducan sin que nadie lo note;
+- los stakeholders de fuera del equipo dependen de pedir el archivo al equipo de AE.
+
+*Episodio de referencia:* un PO siguió usando durante un mes una lista de aplicaciones de un dominio, y no tuvo en cuenta una aplicación nueva que otro equipo había construido en ese dominio.
+
+**Qué valor aporta.**
+- **Relaciones explícitas y en un solo sitio:** qué dominio explota qué capacidad, y con qué aplicación, se declara una vez como un vínculo *Dominio – Capacidad – Aplicación*. Todas las vistas leen ese mismo vínculo.
+- **Autoservicio:** cada stakeholder consulta por su cuenta, cuando lo necesita, y siempre ve la fecha de última actualización. La herramienta responde a cinco preguntas guía:
+  - las aplicaciones de un dominio;
+  - las aplicaciones deprecadas;
+  - las aplicaciones que soportan una capacidad;
+  - las capacidades sin cobertura;
+  - las aplicaciones afectadas si se retira una tecnología.
+- **Coste:** sin licencias de pago.
+
+**Para quién.**
+
+| Rol | Quién |
+|---|---|
+| **Admin** | Jefe del área de AE: decide quién accede y con qué rol |
+| **Editor** | Arquitectos de AE (de negocio, de aplicaciones, de tecnología…): mantienen los catálogos |
+| **Consulta** | Stakeholders de otras áreas de TI y de negocio, con **Auditoría Interna** como usuario principal: consultan en solo lectura |
+
+Es un caso de estudio para una sola organización, con datos de demo ficticios.
 
 ### **1.2. Características y funcionalidades principales:**
 
-> Enumera y describe las características y funcionalidades específicas que tiene el producto para satisfacer las necesidades identificadas.
+**Must-have:**
+- **E1 «Catálogos de referencia»:** alta, edición y eliminación de dominios, capacidades y tecnologías, y vínculos
+  *Dominio – Capacidad* sin aplicación.
+- **E2 «Ficha de aplicación»:** alta, edición, retirada (baja lógica) y eliminación de aplicaciones, sus vínculos con
+  capacidades, con o sin dominio, y sus tecnologías (siempre al menos una). El sistema impide los vínculos
+  duplicados y redundantes.
+- **E3 «Importación inicial»:** carga única desde archivos CSV (RFC 4180), con un archivo por catálogo o por tipo de
+  relación, en un orden fijo. Valida todo antes de guardar, devuelve un informe de filas rechazadas y nunca deja
+  una carga a medias.
+- **E4 «Consulta del catálogo»:**
+  - listados con búsqueda por nombre;
+  - una ficha por elemento, con sus relaciones y su fecha de última actualización;
+  - dos filtros: aplicaciones por ciclo de vida y capacidades por cobertura («cubierta o prevista» o «sin cobertura»).
+
+  La ficha es el pivote de la consulta: responde por sí misma tres de las cinco preguntas guía.
+- **E5 «Acceso por roles»:**
+  - inicio y cierre de sesión;
+  - gestión de usuarios por el Admin;
+  - permisos por rol (Admin, Editor, Consulta) en toda acción.
+
+  La autenticación queda preparada para delegarse más adelante en un SSO corporativo o en un social login.
+
+**Should-have:**
+- **E6 «Exportación de consultas» [should-have]:** exportación a CSV del listado que se está viendo. El nombre del
+  archivo indica la fecha y hora de extracción.
+- **E7 «Heatmap de capacidades» [should-have]:** vista por dominio de la cobertura de sus capacidades, coloreada por
+  ciclo de vida o criticidad.
 
 ### **1.3. Diseño y experiencia de usuario:**
 
-> Proporciona imágenes y/o videotutorial mostrando la experiencia del usuario desde que aterriza en la aplicación, pasando por todas las funcionalidades principales.
+Pendiente (Entrega 2).
 
 ### **1.4. Instrucciones de instalación:**
-> Documenta de manera precisa las instrucciones para instalar y poner en marcha el proyecto en local (librerías, backend, frontend, servidor, base de datos, migraciones y semillas de datos, etc.)
+
+Pendiente (Entrega 2).
 
 ---
 

@@ -7,7 +7,7 @@
 ## 1. Contexto
 
 - Proyecto Final del Master AI4Devs (LIDR). Plantilla base: `README.md` (ficha técnica) y `prompts.md` (registro de IA).
-- Producto: **herramienta EAM ligera** (Enterprise Architecture Management) — nombre pendiente de definir en el PRD.
+- Producto: **EAM Lite**, herramienta EAM ligera (Enterprise Architecture Management). PRD en `docs/prd/eam-lite-mvp.md`.
   Problema: equipos de Arquitectura Empresarial sin presupuesto para LeanIX, Bizzdesign/MEGA o el soporte de Essential
   gestionan sus catálogos (aplicaciones, capacidades, tecnologías…) en Excel, con mantenimiento pesado y repetitivo,
   y los stakeholders dentro y fuera del equipo no tienen una forma sencilla de consultarlos.
@@ -67,9 +67,9 @@ Sustituye siempre los textos guía de la plantilla (las líneas `>`) por conteni
 ## 7. Registro de IA — `prompts.md` (obligatorio para la entrega)
 
 - **Captura automática:** un hook `UserPromptSubmit` añade cada prompt que escribo a `docs/ai-log/prompts-log.md` (fecha, rama, modelo, prompt). No lo edites a mano salvo para borrar datos sensibles.
-- **Curado:** `prompts.md` NO es el log completo. Sigue la estructura de la plantilla oficial (secciones 1-7, **máx. 3 prompts por sección**) más las secciones iniciales de Herramientas, Modelos, Contexto avanzado y Criterio humano.
-- **Regla:** cuando terminemos un hito que genere un artefacto de las secciones 1-7 (PRD, arquitectura, modelo de datos, API, historias, tickets, PR, tests, despliegue), **propónme** registrarlo con `/registrar-prompt` indicando qué prompt del log usarías y en qué sección. Si la sección ya tiene 3, propón cuál reemplazar.
-- Cada entrada curada lleva: herramienta, modelo, fase del ciclo de vida, el prompt literal, qué salió y **qué ajuste humano hice**. Si no sabes el ajuste humano, pregúntamelo; no lo inventes.
+- **Curado:** `prompts.md` NO es el log completo. Sigue la estructura de la plantilla oficial (secciones 1-7, **entre 3 y 5 prompts por sección**) más las secciones iniciales de Herramientas, Modelos, Contexto avanzado y Criterio humano.
+- **Regla:** cuando terminemos un hito que genere un artefacto de las secciones 1-7 (PRD, arquitectura, modelo de datos, API, historias, tickets, PR, tests, despliegue), **propónme** registrarlo con `/registrar-prompt` indicando qué prompt del log usarías y en qué sección. Si la sección ya tiene 5, propón cuál reemplazar.
+- Cada entrada curada lleva: objetivo, herramienta, modelo, modo, fase del ciclo de vida, el prompt literal, impacto en el proyecto y **criterio humano (qué ajuste hice)**. Si no sabes el ajuste humano, pregúntamelo; no lo inventes.
 - Objetivo de evaluación: evidenciar IA en al menos **4 de las 6 fases** (análisis, diseño, implementación, testing, despliegue, mantenimiento).
 
 ## 8. Entregas

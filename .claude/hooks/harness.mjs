@@ -37,13 +37,32 @@ function gitBranch() {
 }
 
 function sessionStart(input) {
+  // Algunas fuentes de SessionStart (resume, compact…) no traen el modelo: en ese caso
+  // se conserva el último conocido en lugar de sobrescribirlo con "desconocido".
+  const model = input.model?.display_name || input.model?.id || (typeof input.model === 'string' ? input.model : '');
+  if (!model) return;
   mkdirSync(STATE_DIR, { recursive: true });
-  const model = input.model?.display_name || input.model?.id || input.model || 'desconocido';
   writeFileSync(join(STATE_DIR, 'model.txt'), String(model));
 }
 
+// Modelo real de la sesión: el último "model" que aparece en el transcript (JSONL).
+function modelFromTranscript(path) {
+  if (!path) return '';
+  try {
+    const text = readFileSync(path, 'utf8');
+    const tail = text.slice(-400000);
+    const all = [...tail.matchAll(/"model"\s*:\s*"((?:claude|anthropic)[^"]*)"/g)];
+    return all.length ? all[all.length - 1][1] : '';
+  } catch { return ''; }
+}
+
+// Quita las etiquetas que Claude Code añade al texto pegado (<pasted_content id="…">).
+function cleanPrompt(text) {
+  return String(text).replace(/<\/?pasted_content[^>]*>\r?\n?/g, '').trim();
+}
+
 function logPrompt(input) {
-  const prompt = (input.prompt ?? '').trim();
+  const prompt = cleanPrompt(input.prompt ?? '');
   if (!prompt) return;
   mkdirSync(dirname(LOG_FILE), { recursive: true });
   if (!existsSync(LOG_FILE)) {
@@ -52,8 +71,9 @@ function logPrompt(input) {
       '> Generado por el hook `UserPromptSubmit` (`.claude/hooks/harness.mjs`).\n' +
       '> Es la materia prima: los prompts clave se curan en `prompts.md` con `/registrar-prompt`.\n\n');
   }
-  let model = 'desconocido';
-  try { model = readFileSync(join(STATE_DIR, 'model.txt'), 'utf8').trim(); } catch {}
+  let model = modelFromTranscript(input.transcript_path);
+  if (!model) { try { model = readFileSync(join(STATE_DIR, 'model.txt'), 'utf8').trim(); } catch {} }
+  if (!model) model = 'desconocido';
   const now = new Date();
   const ts = now.toISOString().replace('T', ' ').slice(0, 16);
   const id = `P-${now.toISOString().replace(/\D/g, '').slice(0, 14)}`;
